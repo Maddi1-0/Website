@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Personnel Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #3300ff;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .registration-container {
+      background-color: #33cc99;
+      width: 50%;
+      
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #ffffff;
+      color: #3300ff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #dddddd;
+    }
+  </style>
+</head>
+<body>
+
+<div class="registration-container">
+  <h1>Support Personnel Registration</h1>
+  <form id="registration-form">
+    <input type="text" id="username" name="username" placeholder="Email Address" required>
+    <input type="password" id="password" name="password" placeholder="Password" required>
+    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required>
+    <input type="text" id="forename" name="forename" placeholder="Forename" required>
+    <input type="text" id="surname" name="surname" placeholder="Surname" required>
+    <input type="text" id="address" name="address" placeholder="Address" required>
+    <input type="submit" value="Register">
+  </form>
+</div>
+
+</body>
+</html>

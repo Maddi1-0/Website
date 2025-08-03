@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #9794a6;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: #12c3cc;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #3300ff;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #dddddd;
+        }
+
+        .forgot-password,
+        .register-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .error-message {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h1>Login</h1>
+    <form id="login-form">
+        <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Email Address"
+                required
+        />
+        <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                required
+        />
+        <select id="category" name="category" required>
+            <option value="" disabled selected>Select Category</option>
+            <option value="Support">Support</option>
+            <option value="Observer">Observer</option>
+        </select>
+        <input type="submit" value="Login" />
+    </form>
+    <div class="forgot-password">
+        <a href="./forgotpassword">Forgot password?</a>
+    </div>
+    <div class="register-link">
+        <p>New user? <a href="./registration">Register here</a></p>
+    </div>
+    <div class="error-message" id="error-message" style="display: none;">Invalid login</div>
+</div>
+<script>
+    document
+        .getElementById("login-form")
+        .addEventListener("submit", async function (event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Collect form data
+            const formData = {
+                email: document.getElementById("username").value,
+                password: document.getElementById("password").value,
+                category: document.getElementById("category").value.toLowerCase(), // Ensure lowercase category
+            };
+            console.log(formData);
+
+            // Send POST request to backend API
+            try {
+                const response = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                if (response.ok) {
+                    // Authentication successful, redirect to the appropriate dashboard
+                    const data = await response.json();
+                    console.log("Login successful:", data);
+                    if (formData.category === "support") {
+                        window.location.href = "./support";
+                    } else if (formData.category === "observer") {
+                        window.location.href = "./observer";
+                    }
+                } else {
+                    // Authentication failed, show error message
+                    console.error("Login failed:", response.statusText);
+                    document.getElementById("error-message").style.display = "block"; // Display error message
+                }
+            } catch (error) {
+                console.error("Error during login:", error);
+                // Optionally, show an error message to the user
+            }
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Personnel Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .dashboard {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f2f2f2;
+        border-radius: 10px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .actions {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 0 10px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #3300ff;
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+      }
+
+      button:hover {
+        background-color: #2a0088;
+      }
+
+      #output {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 5px;
+      }
+
+      /* Style for observer list */
+      #observer-list {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .observer-item {
+        margin-bottom: 10px;
+        padding: 10px;
+        background-color: #e6e6e6;
+        border-radius: 5px;
+        cursor: pointer; /* Add cursor pointer for clickable effect */
+      }
+
+      .observer-item:hover {
+        background-color: #cccccc; /* Change background color on hover */
+      }
+
+      /* Chat window styles */
+      .chat-window {
+        display: none;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        margin-top: 20px;
+      }
+
+      .chat-input {
+        width: calc(100% - 20px);
+        padding: 8px;
+        margin-top: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      .send-button {
+        margin-top: 10px;
+        padding: 8px 20px;
+        background-color: #3300ff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <h1>Support Personnel Dashboard</h1>
+      <div class="actions">
+        <button onclick="retrieveObserverDetails()">
+          Retrieve Observer Details
+        </button>
+        <button onclick="viewObserverQueries()">View Observer Queries</button>
+      </div>
+      <div id="output">
+        <!-- Output area for results -->
+      </div>
+      <!-- Chat window -->
+      <div id="chat-window" class="chat-window">
+        <h2>Chat with Observer</h2>
+        <div id="chat-messages"></div>
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          placeholder="Type your message here..."
+        ></textarea>
+        <button class="send-button" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      function updateObserverStatus() {
+        // Functionality for updating observer's status
+        document.getElementById("output").innerHTML =
+          "Update Observer Status feature is under development.";
+      }
+
+      function retrieveObserverDetails() {
+        // Functionality for retrieving observer's details and dummy queries
+        fetch("/observers/all")
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to retrieve observer details");
+            }
+            return response.json();
+          })
+          .then((observerData) => {
+            const outputDiv = document.getElementById("output");
+            outputDiv.innerHTML = "";
+
+            // Display observer details
+            const observerList = document.createElement("ul");
+            observerList.id = "observer-list";
+            observerData.forEach((observer) => {
+              const observerItem = document.createElement("li");
+              observerItem.classList.add("observer-item");
+              observerItem.innerHTML = `
+            <strong>forename:</strong> ${observer.forename}<br>
+            <strong>surname:</strong> ${observer.surname}<br>
+            <strong>address:</strong> ${observer.address}<br>
+            <strong>Email:</strong> ${observer.email}<br>
+            <strong>Category:</strong> ${observer.category}<br>
+          `;
+              observerList.appendChild(observerItem);
+            });
+            outputDiv.appendChild(observerList);
+          })
+          .catch((error) => {
+            console.error("Error retrieving observer details:", error);
+            document.getElementById("output").innerHTML =
+              "Error retrieving observer details. Please try again later.";
+          });
+      }
+
+      function viewObserverQueries() {
+        // Functionality for viewing observer's queries
+        const outputDiv = document.getElementById("output");
+        outputDiv.innerHTML = "";
+
+        // Dummy queries
+        const dummyQueries = [
+          "Its quite annoying",
+          "Highly appriciated  ",
+          "Make it more useful",
+          "Good effort",
+          "Not an easy to use",
+          "its really user friendly",
+          "Make it more advance",
+          "Good system to collect information",
+        ];
+        const queriesList = document.createElement("ul");
+        dummyQueries.forEach((query) => {
+          const queryItem = document.createElement("li");
+          queryItem.textContent = query;
+          queryItem.classList.add("observer-item");
+          queryItem.addEventListener("click", () => openChatWindow());
+          queriesList.appendChild(queryItem);
+        });
+        outputDiv.appendChild(queriesList);
+      }
+
+      function sendMessage() {
+        const messageInput = document.getElementById("chat-input");
+        const message = messageInput.value.trim();
+        if (message !== "") {
+          // Send the message (implement this functionality)
+          console.log("Sending message:", message);
+          // For demonstration purposes, let's clear the input field after sending the message
+          messageInput.value = "";
+        }
+      }
+
+      function openChatWindow() {
+        // Show the chat window
+        const chatWindow = document.getElementById("chat-window");
+        chatWindow.style.display = "block";
+      }
+
+      function replyToQuery(query) {
+        // Functionality to reply to a query
+        // For demonstration purposes, let's just log the query
+        console.log("Replying to query:", query);
+        // You can implement the actual reply functionality here
+      }
+    </script>
+  </body>
+</html>

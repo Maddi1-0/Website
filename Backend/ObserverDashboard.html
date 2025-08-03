@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Observer Dashboard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #9794a6;
+        color: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+
+      .dashboard-container {
+        display: flex;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .sidebar {
+        width: 200px;
+        background-color: #333;
+        margin-top: 10vmax;
+        margin-left: -20vmax;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .sidebar button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #555;
+        color: #ffffff;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .sidebar button:hover {
+        background-color: #777;
+      }
+
+      .content {
+        flex-grow: 1;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .welcome-message {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .account-details,
+      .observation-form {
+        display: none;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: none;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #ffffff;
+        color: #3300ff;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #dddddd;
+      }
+
+      .logout-button {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <div class="sidebar">
+        <button onclick="showAccountDetails()">Account Details</button>
+        <button onclick="showObservationForm()">Observation Form</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+
+      <div class="content">
+        <h1>Observer Dashboard</h1>
+
+        <div class="welcome-message">
+          <p>Welcome, <span id="observer-name"></span>!</p>
+        </div>
+
+        <div class="account-details" id="account-details">
+          <h2>Account Details</h2>
+          <p><strong>Username:</strong> <span id="username"></span></p>
+          <p><strong>Forename:</strong> <span id="forename"></span></p>
+          <p><strong>Surname:</strong> <span id="surname"></span></p>
+          <p><strong>Address:</strong> <span id="address"></span></p>
+          <p>
+            <strong>Account Status:</strong> <span id="account-status"></span>
+          </p>
+          <p>
+            <strong>Account Balance:</strong> <span id="account-balance"></span>
+          </p>
+          <p>
+            <strong>Notification Preference:</strong>
+            <span id="notification-preference"></span>
+          </p>
+        </div>
+
+        <div class="observation-form">
+          <h2>Observation Form</h2>
+          <!-- Observation form fields -->
+          <form id="observation-form">
+            <input type="date" id="date" name="date" required />
+            <input type="time" id="time" name="time" required />
+            <input
+              type="text"
+              id="timezone"
+              name="timezone"
+              placeholder="Time Zone Offset (e.g., UTC-10:00)"
+              required
+            />
+            <input
+              type="text"
+              id="coordinates_3w"
+              name="coordinates_3w"
+              placeholder="Coordinates (What3words)"
+              required
+            />
+            <input
+              type="text"
+              id="coordinates_dec"
+              name="coordinates_dec"
+              placeholder="Coordinates (Decimal Degrees)"
+              required
+            />
+            <input
+              type="number"
+              id="temp_land"
+              name="temp_land"
+              placeholder="Temperature (Land Surface)"
+              required
+            />
+            <input
+              type="number"
+              id="temp_sea"
+              name="temp_sea"
+              placeholder="Temperature (Sea Surface)"
+              required
+            />
+            <input
+              type="number"
+              id="humidity"
+              name="humidity"
+              placeholder="Humidity"
+              required
+            />
+            <input
+              type="number"
+              id="wind_speed"
+              name="wind_speed"
+              placeholder="Wind Speed"
+              required
+            />
+            <input
+              type="text"
+              id="wind_direction"
+              name="wind_direction"
+              placeholder="Wind Direction"
+              required
+            />
+            <input
+              type="text"
+              id="precipitation"
+              name="precipitation"
+              placeholder="Precipitation"
+              required
+            />
+            <input
+              type="number"
+              id="haze"
+              name="haze"
+              placeholder="Haze"
+              required
+            />
+            <textarea id="notes" name="notes" placeholder="Notes"></textarea>
+            <input type="submit" value="Submit Observation" />
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showAccountDetails() {
+        // Fetch user details when the button is clicked
+        fetch("/user/details", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        })
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error("Failed to fetch user details");
+            }
+            return response.json();
+          })
+          .then((userData) => {
+            // Populate the HTML elements with user data
+            document.getElementById("observer-name").textContent =
+              userData.forename + " " + userData.surname;
+            document.getElementById("username").textContent =
+              userData.forename + " " + userData.surname;
+            document.getElementById("forename").textContent = userData.forename;
+            document.getElementById("surname").textContent = userData.surname;
+            document.getElementById("address").textContent = userData.address;
+            document.getElementById("account-status").textContent =
+              userData.accountStatus;
+            document.getElementById("account-balance").textContent =
+              userData.accountBalance;
+            document.getElementById("notification-preference").textContent =
+              userData.notificationPreference;
+
+            // Show account details section
+            document.querySelector(".account-details").style.display = "block";
+          })
+          .catch((error) => {
+            console.error("Error fetching user details:", error);
+          });
+      }
+
+      function showObservationForm() {
+        // Show the observation form and hide the account details
+
+        document.querySelector(".observation-form").style.display = "block";
+      }
+
+      document
+        .getElementById("observation-form")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // Prevent the default form submission behavior
+
+          // Create an object to store form data
+          const formData = {};
+
+          // Get all form input elements
+          const formInputs = this.querySelectorAll("input, textarea");
+
+          // Loop through each input element and add its name and value to the formData object
+          formInputs.forEach((input) => {
+            formData[input.name] = input.value;
+          });
+
+          // Send a POST request to the backend with form data
+          fetch("/observation", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error("Failed to submit observation");
+              }
+              return response.json();
+            })
+            .then((data) => {
+              alert("Form submitted successfully!");
+              // Optionally, show a success message or redirect to another page
+            })
+            .catch((error) => {
+              console.error("Error submitting observation:", error);
+              // Optionally, show an error message to the user
+            });
+        });
+
+      function logout() {
+        // Implement logout functionality here
+        alert("Logged out successfully!");
+        setTimeout(() => {
+          window.location.href = "./";
+        }, 2000);
+        // Redirect to logout page or perform other actions as needed
+      }
+    </script>
+  </body>
+</html>
